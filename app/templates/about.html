@@ -6,27 +6,22 @@
 {% endblock %}
 
 {% block content %}
-<section class="pagehead">
-    <div class="wrap">
-        <h1>At Lookwell, Arathi does the work herself.</h1>
-        <p class="lead">{{ site.owner }} has {{ site.years_experience }} years in the trade. Her parlour in Sector 16, Airoli is for ladies only.</p>
+<section class="hero">
+    <div class="hero-text">
+        <h1>You book Arathi. You get Arathi.</h1>
+        <p class="lead">She looks at your skin or hair, asks what you want, and does the work herself.</p>
+        <p class="actions">
+            <a class="btn btn-main btn-big" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+        </p>
     </div>
+    <figure class="hero-photo">
+        <img src="{{ asset('img/arathi.webp') }}" width="772" height="967" alt="Arathi Dsouza, owner of Lookwell" fetchpriority="high">
+        <figcaption><strong>Arathi Dsouza</strong> {{ site.years_experience }} years in the trade</figcaption>
+    </figure>
 </section>
 
 <section class="section">
-    <div class="wrap split">
-        <h2>She asks before she suggests</h2>
-        <div class="prose story">
-            <p>When you book at Lookwell, Arathi is the one who does your hair, skin or makeup.</p>
-            <p>She looks at your skin or hair and asks what you want. Then she tells you what she would do.</p>
-            <p>She also teaches beauty classes at the parlour. <a href="{{ site.whatsapp_classes }}" target="_blank" rel="noopener noreferrer">Message her about classes</a> for what is covered, the timings and the fees.</p>
-            <p><a class="btn btn-main" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a></p>
-        </div>
-    </div>
-</section>
-
-<section class="training">
-    <div class="wrap split">
+    <div class="wrap">
         <h2>Where she trained</h2>
         <dl class="schools">
             {% for t in site.training %}

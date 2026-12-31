@@ -13,40 +13,27 @@
 {% endblock %}
 
 {% block content %}
-<section class="pagehead">
+<section class="section menu" data-picker data-number="{{ site.whatsapp_number }}">
     <div class="wrap">
-        <h1>Tick what you need, then send the list.</h1>
-        <p class="lead">Your choices go to Arathi as one WhatsApp message. She replies with the price and a time.</p>
-    </div>
-</section>
-
-<section class="section">
-    <div class="wrap menu" data-picker data-number="{{ site.whatsapp_number }}">
-        <div class="menu-list">
+        <h1>Tap what you need</h1>
+        <p class="lead">Arathi replies on WhatsApp with the price and a time.</p>
+        <div class="menu-grid">
             {% for s in site.services %}
             <section class="menu-group" id="{{ s.id }}" aria-labelledby="{{ s.id }}-title">
+                <img src="{{ asset('img/' ~ s.id ~ '.webp') }}" width="640" height="640" alt=""{% if not loop.first %} loading="lazy"{% endif %}>
                 <div>
                     <h2 id="{{ s.id }}-title">{{ s.title }}</h2>
-                    <p>{{ s.description }}</p>
+                    {% include "partials/pills.html" %}
                 </div>
-                <fieldset aria-labelledby="{{ s.id }}-title">
-                    {% for t in s.treatments %}
-                    <label class="tick"><input type="checkbox" value="{{ t }}"><span>{{ t }}</span></label>
-                    {% endfor %}
-                </fieldset>
             </section>
             {% endfor %}
         </div>
-        <aside class="menu-send" aria-label="Your booking">
-            <h2>Your list</h2>
-            <p class="picker-summary" data-summary role="status">Nothing ticked yet. Not sure what you need? Send a message and ask.</p>
-            <div class="picker-day" data-day-row hidden>
-                <label for="day">Preferred day <span>(optional)</span></label>
-                <input type="date" id="day" data-day aria-describedby="day-note">
-                <p id="day-note" class="note" data-day-note role="status"></p>
-            </div>
-            <a class="btn btn-main btn-wide" href="{{ site.whatsapp_url }}" data-book-link target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
-        </aside>
+    </div>
+    <div class="sendbar" data-sendbar hidden>
+        <div class="wrap">
+            <p data-summary role="status"></p>
+            <a class="btn btn-main" href="{{ site.whatsapp_url }}" data-book-link target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+        </div>
     </div>
 </section>
 {% endblock %}

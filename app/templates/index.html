@@ -8,7 +8,7 @@
     "@id": site.site_url ~ "/#business",
     "name": site.name,
     "url": site.site_url ~ "/",
-    "image": site.site_url ~ "/static/img/share.png",
+    "image": site.site_url ~ "/static/img/share.jpg",
     "telephone": site.phone_primary_tel,
     "address": {"@type": "PostalAddress", "streetAddress": site.street, "addressLocality": site.locality,
                 "addressRegion": site.region, "postalCode": site.postcode, "addressCountry": "IN"},
@@ -23,47 +23,64 @@
 
 {% block content %}
 <section class="hero">
-    <div class="wrap hero-grid">
-        <div class="hero-text">
-            <h1>Hair, skin and bridal makeup in Airoli, done by Arathi herself.</h1>
-            <p class="lead">Lookwell is a ladies-only parlour in Sector 16. Arathi Dsouza has {{ site.years_experience }} years in the trade and trained at VLCC, Jawed Habib, Lakmé and ICAN.</p>
-            <p class="hero-rating"><a href="/reviews"><strong>{{ site.rating }} out of 5</strong> from {{ site.review_count }} Google reviews</a></p>
-        </div>
-        {% include "partials/booking.html" %}
+    <div class="hero-text">
+        <h1>Hair, skin and bridal makeup by Arathi.</h1>
+        <p class="lead">Ladies-only parlour in Sector 16, Airoli.</p>
+        <p class="hero-rating"><a href="/reviews"><strong>{{ site.rating }} out of 5</strong> on Google, {{ site.review_count }} reviews</a></p>
+        <p class="actions">
+            <a class="btn btn-main btn-big" href="#services">Choose a treatment</a>
+        </p>
     </div>
+    <figure class="hero-photo">
+        <img src="{{ asset('img/arathi.webp') }}" width="772" height="967" alt="Arathi Dsouza, owner of Lookwell" fetchpriority="high">
+        <figcaption><strong>Arathi Dsouza</strong> {{ site.years_experience }} years in the trade</figcaption>
+    </figure>
+</section>
+
+<section class="section" id="services" data-picker data-number="{{ site.whatsapp_number }}">
+    <div class="wrap">
+        <h2>What would you like done?</h2>
+        <ul class="tiles">
+            {% for s in site.services %}
+            <li><a class="tile" href="/services#{{ s.id }}" data-open="{{ s.id }}">
+                <img src="{{ asset('img/' ~ s.id ~ '.webp') }}" width="640" height="640" alt="" loading="lazy">
+                <span class="tile-name">{{ s.title }}</span>
+                <span class="tile-count" data-count="{{ s.id }}" hidden></span>
+            </a></li>
+            {% endfor %}
+            <li><a class="tile" href="{{ site.whatsapp_classes }}" target="_blank" rel="noopener noreferrer">
+                <img src="{{ asset('img/classes.webp') }}" width="640" height="640" alt="" loading="lazy">
+                <span class="tile-name">Beauty classes</span>
+            </a></li>
+        </ul>
+    </div>
+
+    {% for s in site.services %}
+    <dialog class="sheet" id="sheet-{{ s.id }}" aria-labelledby="sheet-{{ s.id }}-title">
+        <img src="{{ asset('img/' ~ s.id ~ '.webp') }}" width="640" height="640" alt="" loading="lazy">
+        <div class="sheet-body">
+            <h2 id="sheet-{{ s.id }}-title">{{ s.title }}</h2>
+            {% include "partials/pills.html" %}
+            <a class="btn btn-main btn-wide" href="{{ site.whatsapp_url }}" data-book-link target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+            <button type="button" class="btn btn-plain btn-wide" data-close>Add something else</button>
+        </div>
+    </dialog>
+    {% endfor %}
 </section>
 
 <section class="voice">
     <figure class="wrap">
         <blockquote>“{{ site.reviews[0].text }}”</blockquote>
-        <figcaption>{{ site.reviews[0].name }}, on Google. Goregaon is across the city from Airoli.</figcaption>
+        <figcaption>{{ site.reviews[0].name }}, on Google</figcaption>
     </figure>
 </section>
 
-<section class="section">
-    <div class="wrap">
-        <h2>Services</h2>
-        <ul class="index">
-            {% for s in site.services %}
-            <li><a href="/services#{{ s.id }}">
-                <span class="index-title">{{ s.title }}</span>
-                <span class="index-list">{{ s.treatments | in_sentence }}</span>
-            </a></li>
-            {% endfor %}
-        </ul>
-    </div>
-</section>
-
-<section class="duo">
-    <div class="duo-bridal">
+<section class="bridal">
+    <img src="{{ asset('img/makeup.webp') }}" width="640" height="640" alt="" loading="lazy">
+    <div>
         <h2>Getting married?</h2>
-        <p>Bridal, engagement and reception makeup, with a trial before the day. Send your date early, because Arathi takes the booking herself.</p>
-        <a class="btn btn-dark" href="{{ site.whatsapp_bridal }}" target="_blank" rel="noopener noreferrer">Ask about your date</a>
-    </div>
-    <div class="duo-classes">
-        <h2>Want to learn the trade?</h2>
-        <p>Arathi also teaches beauty classes at the parlour. Message her for what is covered, the timings and the fees.</p>
-        <a class="btn btn-dark" href="{{ site.whatsapp_classes }}" target="_blank" rel="noopener noreferrer">Ask about classes</a>
+        <p class="lead">Book a trial before the day.</p>
+        <a class="btn btn-main btn-big" href="{{ site.whatsapp_bridal }}" target="_blank" rel="noopener noreferrer">Ask about your date</a>
     </div>
 </section>
 {% endblock %}

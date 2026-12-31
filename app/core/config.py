@@ -47,43 +47,36 @@ SITE = {
         {
             "id": "hair",
             "title": "Hair",
-            "description": "Cuts, colour and repair, from a trim to a full change. Arathi trained in hair at Jawed Habib.",
             "treatments": ["Haircut and styling", "Hair colouring", "Keratin treatment", "Hair spa", "Smoothening", "Dandruff treatment"],
         },
         {
             "id": "skin",
             "title": "Skin",
-            "description": "Facials and cleanups chosen for your skin type. Arathi looks at your skin first, then recommends.",
             "treatments": ["Facial", "Cleanup", "De-tan", "Skin brightening", "Anti-ageing treatment", "Acne treatment"],
-        },
-        {
-            "id": "waxing",
-            "title": "Waxing and threading",
-            "description": "Regular, Rica and chocolate wax, with options for sensitive skin. Eyebrows shaped by thread.",
-            "treatments": ["Threading", "Upper lip", "Face waxing", "Full body waxing", "Rica waxing", "Chocolate waxing"],
         },
         {
             "id": "makeup",
             "title": "Makeup",
-            "description": "Bridal, engagement, reception and party makeup. You can book a trial before the day.",
             "treatments": ["Bridal makeup", "Engagement look", "Reception makeup", "Party makeup", "HD makeup", "Airbrush makeup"],
+        },
+        {
+            "id": "waxing",
+            "title": "Waxing and threading",
+            "treatments": ["Threading", "Upper lip", "Face waxing", "Full body waxing", "Rica waxing", "Chocolate waxing"],
         },
         {
             "id": "nails",
             "title": "Nails",
-            "description": "Manicures and pedicures, gel and acrylic extensions, nail art and repairs.",
             "treatments": ["Manicure", "Pedicure", "Gel nails", "Acrylic extensions", "Nail art", "Nail repair"],
         },
         {
             "id": "aesthetic",
             "title": "Aesthetics",
-            "description": "Semi-permanent brows and lips, and skin finishing treatments. Ask for a consultation first.",
             "treatments": ["Microblading", "Lip tint", "BB glow", "Carbon peel"],
         },
         {
             "id": "laser",
             "title": "Laser",
-            "description": "Hair reduction and pigmentation work, done over several sessions. Ask for a consultation first.",
             "treatments": ["Laser hair reduction", "Skin rejuvenation", "Pigmentation treatment"],
         },
     ],

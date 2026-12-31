@@ -1,53 +1,49 @@
 (() => {
     "use strict";
 
-    // Treatment picker: ticks become a ready-to-send WhatsApp message.
+    // Treatment picker: chosen pills become a ready-to-send WhatsApp message.
     const picker = document.querySelector("[data-picker]");
     if (picker) {
         const boxes = [...picker.querySelectorAll('input[type="checkbox"]')];
         const links = document.querySelectorAll("[data-book-link]");
+        const sendbar = picker.querySelector("[data-sendbar]");
         const summary = picker.querySelector("[data-summary]");
-        const emptySummary = summary.textContent;
-        const day = picker.querySelector("[data-day]");
-        const dayNote = picker.querySelector("[data-day-note]");
-        const tabs = picker.querySelector("[data-tabs]");
-
-        const parseDay = () => (day && day.value ? new Date(`${day.value}T12:00:00`) : null);
 
         const update = () => {
-            const chosen = boxes.filter((b) => b.checked).map((b) => b.value);
-            const date = parseDay();
-            const closed = date !== null && date.getDay() === 1;
-            if (dayNote) dayNote.textContent = closed ? "The parlour is closed on Mondays. Please pick another day." : "";
-
-            let message = chosen.length
-                ? `Hi Arathi, I'd like to book: ${chosen.join(", ")}.`
+            const chosen = boxes.filter((b) => b.checked);
+            const names = chosen.map((b) => b.value);
+            const message = names.length
+                ? `Hi Arathi, I'd like to book: ${names.join(", ")}.`
                 : "Hi Arathi, I'd like to book an appointment at Lookwell.";
-            if (date && !closed) {
-                message += ` Preferred day: ${date.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}.`;
-            }
-            summary.textContent = chosen.length ? `Selected: ${chosen.join(", ")}` : emptySummary;
             links.forEach((link) => {
                 link.href = `https://wa.me/${picker.dataset.number}?text=${encodeURIComponent(message)}`;
-                link.textContent = chosen.length ? `Send ${chosen.length} on WhatsApp` : "Book on WhatsApp";
+                link.textContent = names.length ? `Send ${names.length} on WhatsApp` : "Book on WhatsApp";
             });
+            picker.querySelectorAll("[data-count]").forEach((badge) => {
+                const n = chosen.filter((b) => b.dataset.service === badge.dataset.count).length;
+                badge.textContent = `${n} chosen`;
+                badge.hidden = n === 0;
+            });
+            if (sendbar) {
+                summary.textContent = names.join(", ");
+                sendbar.hidden = names.length === 0;
+            }
         };
 
-        if (tabs) {
-            const buttons = [...tabs.querySelectorAll("button")];
-            const show = (id) => {
-                buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tab === id)));
-                picker.querySelectorAll("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== id; });
-            };
-            tabs.hidden = false;
-            picker.classList.add("is-live");
-            buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
-            show(buttons[0].dataset.tab);
-        }
-        if (day) {
-            day.closest("[data-day-row]").hidden = false;
-            day.min = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-        }
+        // On the home page a tile opens its treatments in a sheet. Without JavaScript it is a plain link.
+        picker.querySelectorAll("[data-open]").forEach((tile) => {
+            const sheet = document.getElementById(`sheet-${tile.dataset.open}`);
+            tile.addEventListener("click", (event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                event.preventDefault();
+                sheet.showModal();
+            });
+        });
+        picker.querySelectorAll("dialog").forEach((sheet) => {
+            sheet.addEventListener("click", (event) => {
+                if (event.target === sheet || event.target.closest("[data-close]")) sheet.close();
+            });
+        });
         picker.addEventListener("change", update);
         update();
     }

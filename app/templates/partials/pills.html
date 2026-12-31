@@ -1,0 +1,5 @@
+<div class="pills">
+    {% for t in s.treatments %}
+    <label class="pill"><input type="checkbox" value="{{ t }}" data-service="{{ s.id }}"><span>{{ t }}</span></label>
+    {% endfor %}
+</div>

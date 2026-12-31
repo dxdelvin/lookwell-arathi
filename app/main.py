@@ -59,17 +59,6 @@ templates = Jinja2Templates(directory=APP_DIR / "templates")
 templates.env.globals["site"] = SITE
 templates.env.globals["asset"] = lambda path: f"/static/{path}?v={STATIC_VERSION}"
 
-
-
-def in_sentence(items: list[str]) -> str:
-    """Join treatment names as running text: only the first keeps its capital (HD, BB, Rica stay)."""
-    keep = ("HD", "BB", "Rica")
-    rest = [i if i.startswith(keep) else i[0].lower() + i[1:] for i in items[1:]]
-    return ", ".join([items[0], *rest])
-
-
-templates.env.filters["in_sentence"] = in_sentence
-
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
