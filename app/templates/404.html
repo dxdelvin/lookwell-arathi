@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Page not found | {{ site.short_name }}{% endblock %}
+{% block description %}This page does not exist on the Lookwell website.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ asset('css/pages.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section lost">
+    <div class="wrap">
+        <h1>We can’t find that page.</h1>
+        <p class="lead">The link may be old or mistyped. You can see what Lookwell does on the services page, or start again from home.</p>
+        <p class="actions">
+            <a class="btn btn-dark" href="/services">See services</a>
+            <a class="btn btn-line-dark" href="/">Go to home</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

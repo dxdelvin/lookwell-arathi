@@ -1,5 +1,8 @@
 fly.toml
 .git/
+.github/
 __pycache__/
+.env*
 .envrc
 .venv/
+venv/

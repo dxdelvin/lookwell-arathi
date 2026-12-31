@@ -1,0 +1,15 @@
+<header class="header">
+    <div class="wrap header-row">
+        <a href="/" class="brand">
+            <span class="brand-name">Lookwell</span>
+            <span class="brand-kind">Ladies beauty parlour and classes</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+            {% for id, label in [('services', 'Services'), ('about', 'About'), ('reviews', 'Reviews')] %}
+            <a href="/{{ id }}"{% if active_nav == id %} aria-current="page"{% endif %}>{{ label }}</a>
+            {% endfor %}
+            <a href="#visit">Visit</a>
+        </nav>
+        <a class="btn btn-main header-book" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+    </div>
+</header>

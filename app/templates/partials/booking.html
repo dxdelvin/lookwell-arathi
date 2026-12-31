@@ -1,0 +1,24 @@
+{# Treatment picker. site.js turns the ticks into a WhatsApp message; without JavaScript the button still opens a chat. #}
+<section class="picker" data-picker data-number="{{ site.whatsapp_number }}" aria-labelledby="picker-title">
+    <h2 id="picker-title">What would you like done?</h2>
+    <div class="picker-tabs" data-tabs hidden>
+        {% for s in site.services %}
+        <button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-tab="{{ s.id }}">{{ s.title }}</button>
+        {% endfor %}
+    </div>
+    {% for s in site.services %}
+    <fieldset data-panel="{{ s.id }}">
+        <legend>{{ s.title }}</legend>
+        {% for t in s.treatments %}
+        <label class="tick"><input type="checkbox" value="{{ t }}"><span>{{ t }}</span></label>
+        {% endfor %}
+    </fieldset>
+    {% endfor %}
+    <div class="picker-day" data-day-row hidden>
+        <label for="day">Preferred day <span>(optional)</span></label>
+        <input type="date" id="day" data-day aria-describedby="day-note">
+        <p id="day-note" class="note" data-day-note role="status"></p>
+    </div>
+    <p class="picker-summary" data-summary role="status">Pick one or more. Arathi replies with the price and a time.</p>
+    <a class="btn btn-main btn-wide" href="{{ site.whatsapp_url }}" data-book-link target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+</section>
