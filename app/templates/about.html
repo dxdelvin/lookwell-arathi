@@ -8,8 +8,8 @@
 {% block content %}
 <section class="hero">
     <div class="hero-text">
-        <h1>You book Arathi. You get Arathi.</h1>
-        <p class="lead">She looks at your skin or hair, asks what you want, and does the work herself.</p>
+        <h1>Meet Arathi, your beautician in Airoli.</h1>
+        <p class="lead">Tell her what you have in mind. She will look at your hair or skin and suggest what suits you.</p>
         <p class="actions">
             <a class="btn btn-main btn-big" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
         </p>
@@ -20,17 +20,32 @@
     </figure>
 </section>
 
-<section class="section">
+<section class="training">
     <div class="wrap">
         <h2>Where she trained</h2>
-        <dl class="schools">
-            {% for t in site.training %}
+    </div>
+    {% set school_photos = {"VLCC": "skin", "Jawed Habib": "hair", "Lakmé Academy": "makeup", "ICAN": "aesthetic"} %}
+    <ul class="schools">
+        {% for t in site.training %}
+        <li>
+            {% if t.name in school_photos %}
+            <img src="{{ asset('img/' ~ school_photos[t.name] ~ '.webp') }}" width="640" height="640" alt="" loading="lazy">
+            {% endif %}
             <div>
-                <dt>{{ t.name }}</dt>
-                <dd>{{ t.subject }}</dd>
+                <h3>{{ t.name }}</h3>
+                <p>{{ t.subject }}</p>
             </div>
-            {% endfor %}
-        </dl>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section class="classes">
+    <img src="{{ asset('img/classes.webp') }}" width="640" height="640" alt="" loading="lazy">
+    <div>
+        <h2>Learn from Arathi</h2>
+        <p class="lead">Arathi also teaches beauty classes.</p>
+        <a class="btn btn-main btn-big" href="{{ site.whatsapp_classes }}" target="_blank" rel="noopener noreferrer">Ask about classes</a>
     </div>
 </section>
 

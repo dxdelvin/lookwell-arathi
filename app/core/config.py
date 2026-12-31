@@ -70,6 +70,11 @@ SITE = {
             "treatments": ["Manicure", "Pedicure", "Gel nails", "Acrylic extensions", "Nail art", "Nail repair"],
         },
         {
+            "id": "piercing",
+            "title": "Piercing",
+            "treatments": ["Ear piercing", "Nose piercing"],
+        },
+        {
             "id": "aesthetic",
             "title": "Aesthetics",
             "treatments": ["Microblading", "Lip tint", "BB glow", "Carbon peel"],

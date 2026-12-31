@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Services at Lookwell, Airoli: hair, skin, waxing, makeup, nails{% endblock %}
-{% block description %}Every treatment at Lookwell in Airoli: haircuts and colour, facials, waxing and threading, bridal makeup, nails, aesthetics and laser. Pick what you need and book on WhatsApp.{% endblock %}
+{% block title %}Services at Lookwell, Airoli: hair, skin, waxing, makeup, piercing{% endblock %}
+{% block description %}Every treatment at Lookwell in Airoli: haircuts and colour, facials, waxing and threading, bridal makeup, nails, piercing, aesthetics and laser. Pick what you need and book on WhatsApp.{% endblock %}
 {% block head %}
 <script type="application/ld+json">{{ {
     "@context": "https://schema.org",
@@ -13,27 +13,34 @@
 {% endblock %}
 
 {% block content %}
-<section class="section menu" data-picker data-number="{{ site.whatsapp_number }}">
-    <div class="wrap">
-        <h1>Tap what you need</h1>
-        <p class="lead">Arathi replies on WhatsApp with the price and a time.</p>
-        <div class="menu-grid">
+<section class="menu" data-picker data-number="{{ site.whatsapp_number }}">
+    <div class="menu-side">
+        <h1>What would you like done?</h1>
+        <nav class="menu-nav" aria-label="Service categories">
             {% for s in site.services %}
-            <section class="menu-group" id="{{ s.id }}" aria-labelledby="{{ s.id }}-title">
-                <img src="{{ asset('img/' ~ s.id ~ '.webp') }}" width="640" height="640" alt=""{% if not loop.first %} loading="lazy"{% endif %}>
-                <div>
-                    <h2 id="{{ s.id }}-title">{{ s.title }}</h2>
-                    {% include "partials/pills.html" %}
-                </div>
-            </section>
+            <a href="#{{ s.id }}" data-tab="{{ s.id }}">
+                <img src="{{ asset('img/' ~ s.id ~ '.webp') }}" width="640" height="640" alt="">
+                <span>{{ s.title }}</span>
+                <span class="menu-count" data-count="{{ s.id }}" data-short hidden></span>
+            </a>
             {% endfor %}
-        </div>
+        </nav>
+    </div>
+    <div class="menu-panels">
+        {% for s in site.services %}
+        <section class="menu-panel" id="{{ s.id }}" data-panel="{{ s.id }}" aria-labelledby="{{ s.id }}-title">
+            <img src="{{ asset('img/' ~ s.id ~ '.webp') }}" width="640" height="640" alt=""{% if not loop.first %} loading="lazy"{% endif %}>
+            <div class="menu-list">
+                <h2 id="{{ s.id }}-title">{{ s.title }}</h2>
+                {% include "partials/rows.html" %}
+                <p class="menu-note">Arathi replies with the price and a time.</p>
+            </div>
+        </section>
+        {% endfor %}
     </div>
     <div class="sendbar" data-sendbar hidden>
-        <div class="wrap">
-            <p data-summary role="status"></p>
-            <a class="btn btn-main" href="{{ site.whatsapp_url }}" data-book-link target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
-        </div>
+        <p data-summary role="status"></p>
+        <a class="btn btn-main" href="{{ site.whatsapp_url }}" data-book-link target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
     </div>
 </section>
 {% endblock %}

@@ -1,0 +1,9 @@
+<ul class="rows">
+    {% for t in s.treatments %}
+    <li><label class="row">
+        <input type="checkbox" value="{{ t }}" data-service="{{ s.id }}">
+        <span class="row-name">{{ t }}</span>
+        <span class="row-add" aria-hidden="true"></span>
+    </label></li>
+    {% endfor %}
+</ul>

@@ -13,17 +13,57 @@
     </div>
 </section>
 
-<section class="section">
+{# Each photo is chosen to match the words beside it. If a quote in config.py changes, check its photo. #}
+{% set r = site.reviews %}
+<section class="proof proof-marigold">
+    <img src="{{ asset('img/hair.webp') }}" width="640" height="640" alt="">
+    <figure class="quote quote-big">
+        <blockquote>“{{ r[0].text }}”</blockquote>
+        <figcaption>{{ r[0].name }}</figcaption>
+    </figure>
+</section>
+
+<section class="proof proof-petal proof-flip">
+    <figure class="proof-portrait">
+        <img src="{{ asset('img/arathi.webp') }}" width="772" height="967" alt="Arathi Dsouza, owner of Lookwell" loading="lazy">
+        <figcaption>Arathi Dsouza</figcaption>
+    </figure>
+    <figure class="quote quote-big">
+        <blockquote>“{{ r[1].text }}”</blockquote>
+        <figcaption>{{ r[1].name }}</figcaption>
+    </figure>
+</section>
+
+<section class="proof-solo">
+    <figure class="quote quote-huge wrap">
+        <blockquote>“{{ r[2].text }}”</blockquote>
+        <figcaption>{{ r[2].name }}</figcaption>
+    </figure>
+</section>
+
+<section class="proof-pair">
+    {% for q in r[3:5] %}
+    <figure class="quote">
+        <blockquote>“{{ q.text }}”</blockquote>
+        <figcaption>{{ q.name }}</figcaption>
+    </figure>
+    {% endfor %}
+</section>
+
+<section class="proof-all">
     <div class="wrap">
-        <div class="quotes">
-            {% for r in site.reviews %}
-            <figure>
-                <blockquote>“{{ r.text }}”</blockquote>
-                <figcaption>{{ r.name }}</figcaption>
-            </figure>
-            {% endfor %}
-        </div>
-        <p class="quotes-more"><a class="btn btn-dark" href="{{ site.maps_url }}" target="_blank" rel="noopener noreferrer">Read or leave reviews on Google</a></p>
+        {% for q in r[5:] %}
+        <figure class="quote quote-big">
+            <blockquote>“{{ q.text }}”</blockquote>
+            <figcaption>{{ q.name }}</figcaption>
+        </figure>
+        {% endfor %}
     </div>
+    <ul class="strip" aria-hidden="true">
+        {% for s in site.services %}
+        <li><img src="{{ asset('img/' ~ s.id ~ '.webp') }}" width="640" height="640" alt="" loading="lazy"></li>
+        {% endfor %}
+    </ul>
+    <p class="wrap proof-more"><a class="btn btn-dark btn-big" href="{{ site.maps_url }}" target="_blank" rel="noopener noreferrer">Read or leave reviews on Google</a></p>
 </section>
 {% endblock %}
