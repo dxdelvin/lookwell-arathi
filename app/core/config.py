@@ -13,7 +13,7 @@ def whatsapp_link(message: str) -> str:
 
 
 SITE = {
-    "name": "Lookwell Ladies Beauty Parlour & Classes",
+    "name": "Lookwell Ladies Beauty Parlour",
     "short_name": "Lookwell",
     "site_url": SITE_URL,
     "owner": "Arathi Dsouza",
@@ -25,14 +25,13 @@ SITE = {
     "whatsapp_number": WHATSAPP_NUMBER,
     "whatsapp_url": whatsapp_link("Hi Arathi, I'd like to book an appointment at Lookwell."),
     "whatsapp_bridal": whatsapp_link("Hi Arathi, I'd like to ask about bridal makeup. My date is: "),
-    "whatsapp_classes": whatsapp_link("Hi Arathi, I'd like to know about your beauty classes."),
     "street": "AL-1/431, Ramdev Apt, Sector 16, behind Radhika Bai School",
     "locality": "Airoli, Navi Mumbai",
     "region": "Maharashtra",
     "postcode": "400708",
     "coordinates": {"lat": 19.151251, "lng": 72.9940927},
+    # The Google listing is still named "... & Classes", so the search keeps that word to find it.
     "maps_url": "https://www.google.com/maps/search/?api=1&query=Lookwell+Ladies+Beauty+Parlour+%26+Classes+Airoli",
-    "facebook": "https://www.facebook.com/lookwell.ladies.parlour/",
     "instagram": "https://www.instagram.com/lookwell_parlour/",
     # As shown on the Google listing, 31 December 2026. Update by hand.
     "rating": 4.3,

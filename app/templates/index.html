@@ -15,9 +15,9 @@
     "geo": {"@type": "GeoCoordinates", "latitude": site.coordinates.lat, "longitude": site.coordinates.lng},
     "openingHoursSpecification": {"@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "10:00", "closes": "20:00"},
+        "opens": "11:00", "closes": "20:00"},
     "founder": {"@type": "Person", "name": site.owner},
-    "sameAs": [site.facebook, site.instagram]
+    "sameAs": [site.instagram]
 } | tojson }}</script>
 {% endblock %}
 
@@ -48,10 +48,6 @@
                 <span class="tile-count" data-count="{{ s.id }}" hidden></span>
             </a></li>
             {% endfor %}
-            <li><a class="tile" href="{{ site.whatsapp_classes }}" target="_blank" rel="noopener noreferrer">
-                <img src="{{ asset('img/classes.webp') }}" width="640" height="640" alt="" loading="lazy">
-                <span class="tile-name">Beauty classes</span>
-            </a></li>
         </ul>
     </div>
 

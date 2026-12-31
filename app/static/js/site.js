@@ -93,11 +93,11 @@
         const get = (type) => parts.find((p) => p.type === type).value;
         const hour = Number(get("hour"));
         const isMonday = get("weekday") === "Mon";
-        if (!isMonday && hour >= 10 && hour < 20) status.textContent = "Open now, until 8 pm";
-        else if (!isMonday && hour < 10) status.textContent = "Closed now. Opens at 10 am today";
-        else if (get("weekday") === "Sun") status.textContent = "Closed now. Opens Tuesday at 10 am";
-        else if (isMonday) status.textContent = "Closed today. Opens Tuesday at 10 am";
-        else status.textContent = "Closed now. Opens at 10 am tomorrow";
+        if (!isMonday && hour >= 11 && hour < 20) status.textContent = "Open now, until 8 pm";
+        else if (!isMonday && hour < 11) status.textContent = "Closed now. Opens at 11 am today";
+        else if (get("weekday") === "Sun") status.textContent = "Closed now. Opens Tuesday at 11 am";
+        else if (isMonday) status.textContent = "Closed today. Opens Tuesday at 11 am";
+        else status.textContent = "Closed now. Opens at 11 am tomorrow";
         status.hidden = false;
     }
 })();

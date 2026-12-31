@@ -92,7 +92,7 @@ h3 { font-size: 1.125rem; font-weight: 650; }
 .hero-photo figcaption strong { display: block; font-size: 1.25rem; font-weight: 650; }
 
 /* Service tiles */
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.4rem); margin-top: 2.25rem; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.4rem); margin-top: 2.25rem; }
 .tile { position: relative; display: block; text-decoration: none; }
 .tile img { border-radius: 12px; }
 .tile img { transition: filter .15s; }
@@ -262,7 +262,7 @@ h3 { font-size: 1.125rem; font-weight: 650; }
     .hero-text { padding: 1rem 1.25rem; }
     .hero-text h1 { font-size: 2.25rem; }
     .hero-text .btn-big { min-height: 3rem; }
-    .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .tiles li:last-child:nth-child(odd) { grid-column: auto; }
     .tiles li:last-child:nth-child(odd) img { aspect-ratio: 1; }
     .sheet { width: min(100% - 2rem, 40rem); margin-inline: auto; max-height: 96vh; max-height: 96dvh; }
